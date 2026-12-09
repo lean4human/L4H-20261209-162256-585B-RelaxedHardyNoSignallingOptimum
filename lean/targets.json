@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162256-585B-RelaxedHardyNoSignallingOptimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 3$. Party $i$ has two inputs $u_i,v_i$ and outcomes $1,\\ldots,d_i$, with $d_i\\ge 2$. Fix a reference party $j$. For an input string $s$ and an outcome string $x$, let $P(x\\mid s)$ be the conditional probability of $x$. Let $\\mathbf{1}$ denote the all-$1$ outcome string. Write $s^{(I)}$ for the input string with $v_i$ at each $i\\in I$ and $u_i$ elsewhere.\n\nEquation (9) imposes the relaxed Hardy conditions.\n\n1. The success probability is $q=P(\\mathbf{1}\\mid s^{(\\varnothing)})>0$.\n2. For each $r$, $P(x\\mid s^{(\\{r\\})})=0$ whenever $x_k=1$ for all $k\\ne r$ and $x_r\\ne d_r$.\n3. For each $i\\ne j$, $P(x\\mid s^{(\\{i,j\\})})=0$ when $x_i=d_i$, $x_j=d_j$ and $x_k=1$ for all $k\\notin\\{i,j\\}$.\n\nFor every $N$, choice of outcome counts $(d_i)_{i=1}^{N}$ and reference party $j$ as above, is the maximum of $q$ among no-signalling boxes satisfying these conditions exactly $\\frac{1}{3}$? This requires a box attaining $\\frac{1}{3}$ and the bound $q\\le\\frac{1}{3}$ for every admissible box.",
+          "title": "Bhattacharya–Roy–Mukherjee–Rahaman Conjecture 7 on the no-signalling optimum of the relaxed multipartite Hardy test",
+          "value": "The sharp no-signalling success probability gives a common benchmark for comparing the relaxed and conventional multipartite Hardy tests, as proposed in Section III.C."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 3$。第 $i$ 方有两个输入 $u_i,v_i$，输出取值于 $1,\\ldots,d_i$，其中 $d_i\\ge 2$。固定参考方 $j$。对输入串 $s$ 和输出串 $x$，记 $P(x\\mid s)$ 为给定 $s$ 时得到 $x$ 的条件概率。记 $\\mathbf{1}$ 为全 $1$ 输出串。记 $s^{(I)}$ 为在所有 $i\\in I$ 处取 $v_i$、其余各处取 $u_i$ 的输入串。\n\n式 (9) 给出放宽的 Hardy 条件。\n\n1. 成功概率为 $q=P(\\mathbf{1}\\mid s^{(\\varnothing)})>0$。\n2. 对每个 $r$，若所有 $k\\ne r$ 都满足 $x_k=1$ 且 $x_r\\ne d_r$，则 $P(x\\mid s^{(\\{r\\})})=0$。\n3. 对每个 $i\\ne j$，若 $x_i=d_i$、$x_j=d_j$ 且所有 $k\\notin\\{i,j\\}$ 都满足 $x_k=1$，则 $P(x\\mid s^{(\\{i,j\\})})=0$。\n\n对于上述每个 $N$、每组输出数 $(d_i)_{i=1}^{N}$ 和每个参考方 $j$，满足这些条件的无信号盒的最大成功概率 $q$ 是否恰为 $\\frac{1}{3}$？需有一个盒达到 $\\frac{1}{3}$，且每个可行盒都满足 $q\\le\\frac{1}{3}$。",
+          "title": "放宽的多方 Hardy 检验的无信号最优成功率（Bhattacharya–Roy–Mukherjee–Rahaman 猜想 7）",
+          "value": "无信号模型下的最大成功概率为第 III.C 节提出的比较提供统一基准，可用它衡量放宽的多方 Hardy 检验与传统多方 Hardy 检验的差异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Some Sankar Bhattacharya",
+          "Arup Roy",
+          "Amit Mukherjee",
+          "Ramij Rahaman"
+        ],
+        "locator": "arXiv:1507.07327v1, §III.C, Conjecture 7 (PDF p. 4, right column). Relaxed Hardy conditions in §III.B, Eq. (9) (p. 3). Normalization and no-signalling in §III.C, Eqs. (11)–(12) (p. 4).",
+        "path": "README.md",
+        "prior_credit": "Observation 6 reports a value of 1/3 for three and four parties and common outcome counts from two to five. At the cited fixed revision, TrureTuring's RelaxedHardyNoSignallingOptimum.result refutes Conjecture 7 through the bound of 1/4 in the four-party, two-outcome case.",
+        "revision": "2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
+        "sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51"
+      },
+      "state": "preparing",
+      "target_digest": "3fa85c337bc37f962c2c1cf82bb34268f6a7cec28a0b75c52d71caec453193a1"
+    }
+  }
 }
