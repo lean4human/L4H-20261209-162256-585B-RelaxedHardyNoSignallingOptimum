@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N equal to three is included. Section III.A describes the binary bipartite reduction to the original Hardy paradox. Distinct local outcome counts are allowed by §III.B.",
+      "clause": "scenario",
+      "conclusion": "For each scenario the same chosen reference party occurs throughout the admissibility test in both clauses of the maximum.",
+      "definitions": "Finite Boolean vectors encode the two inputs per party. Dependent Fin coordinates encode outcomes by subtracting one from the paper labels.",
+      "dependencies": "The dependent product keeps all parties in the scenario and types the replacement coordinate using its own outcome count.",
+      "hypotheses": "The paper works with genuine multipartite systems in the relevant passage and defines two local observables with outcomes 1 through d_i for each party.",
+      "nonvacuity": "Fin N contains a reference party and every local outcome type contains both endpoint labels under the target domain hypotheses.",
+      "quantifiers": "The target quantifies over every party count, dependent outcome-count tuple and fixed reference index before quantifying over boxes.",
+      "scope_and_credit": "The mathematical scope follows §III.B and §III.C. Equation (9) fixes j locally, and any choice is equivalent under relabelling of parties together with their outcome counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The success event is defined at the smallest allowed party and outcome counts. Zero success is excluded by Equation (9).",
+      "clause": "success",
+      "conclusion": "The conditional probability of this single event is equal to q, following the first condition of Equation (9).",
+      "definitions": "The all-false input vector selects every u_i and the all-zero outcome vector selects the paper outcome 1 at every party.",
+      "dependencies": "The definition uses the same product of local outcome types as the probability box and orders the arguments as inputs then outcomes.",
+      "hypotheses": "The first line of Equation (9) gives strict positivity. It is carried as the first conjunct of relaxedHardyTest.",
+      "nonvacuity": "Each outcome type has zero under d_i at least two, so exactly one outcome vector meets the antecedent.",
+      "quantifiers": "For a given box and real q, the Lean implication applies to every outcome vector whose coordinates are all zero.",
+      "scope_and_credit": "This success event comes from Bhattacharya, Roy, Mukherjee and Rahaman, §III.B, Equation (9), as used in §III.C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d_r equals two the only nonmaximal label is 1. Larger d_r values test every label from 1 through d_r minus one.",
+      "clause": "single-party-zero",
+      "conclusion": "The probability of each listed event vanishes. A sum over these outcomes would vanish equivalently by nonnegativity.",
+      "definitions": "The Boolean indicator of k equal to r inputs v_r only. A coordinate unequal to d r minus one represents a paper outcome other than d_r.",
+      "dependencies": "The party-specific outcome domain makes exclusion of the maximal label equivalent to the positive integer range explained below Equation (9).",
+      "hypotheses": "The other parties have paper outcome 1 and the r coordinate ranges over the other outcomes specified after Equation (9).",
+      "nonvacuity": "The all-1 outcome vector satisfies both premises for every r because the maximum label is at least two.",
+      "quantifiers": "Every party r is covered, including the reference party. For each r every admissible outcome vector is tested.",
+      "scope_and_credit": "This is the second clause of the authors’ relaxed test in Equation (9). It covers the whole set of single-party input changes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumption i distinct from j excludes a repeated coordinate. For N equal to three there are two conditions with the same j.",
+      "clause": "fixed-reference-pair-zero",
+      "conclusion": "The probability of the specified two-input event is zero for each pair containing the fixed reference party.",
+      "definitions": "The indicator of the disjunction selects v_i and v_j. The maxima d_i and d_j encode as d i minus one and d j minus one.",
+      "dependencies": "The same j is passed to the test for the attaining box and for each box whose q is bounded.",
+      "hypotheses": "The two distinguished coordinates are maximal. Every coordinate outside the pair encodes the paper outcome 1.",
+      "nonvacuity": "Each specified outcome vector exists since the maximum and minimum labels are present in all local outcome types.",
+      "quantifiers": "Once j is fixed for a scenario, this condition is required for every i distinct from j and every outcome vector with the given coordinates.",
+      "scope_and_credit": "Equation (9) and its next paragraph explicitly fix j. The formalization preserves that choice within the entire pair family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero masses remain allowed, as needed by the last two clauses of Equation (9). The product is finite and nonempty.",
+      "clause": "probability-distribution",
+      "conclusion": "All masses are nonnegative and their total at each setting is one. The usual upper bound on each individual mass follows.",
+      "definitions": "The finite sum over the dependent product is the iterated sum from 1 to d_i at every party in Equation (11).",
+      "dependencies": "The real codomain and finite product types supply the ordered sums. A separate upper bound on individual entries follows from these constraints.",
+      "hypotheses": "The source treats P as a probability distribution at every fixed setting, which supplies nonnegativity in addition to Equation (11).",
+      "nonvacuity": "For these probability constraints alone the uniform distribution over outcome vectors gives a normalized positive example for each setting.",
+      "quantifiers": "Nonnegativity quantifies over every input and outcome vector. Normalization holds separately for every input vector.",
+      "scope_and_credit": "Normalization is Equation (11) in §III.C, and the identification of P as a probability measure is stated immediately above it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal input strings give a tautology. Replacing p by any other index implements the cyclic extension stated after Equation (12).",
+      "clause": "no-signalling",
+      "conclusion": "Equality makes the other parties’ joint marginal independent of the input of p, as required by Equation (12).",
+      "definitions": "Function.update replaces the p coordinate while preserving every other outcome. The summation index ranges over Fin (d p).",
+      "dependencies": "Iterating the single-party equality and summing over omitted coordinates gives the subset independence described in §III.C.",
+      "hypotheses": "The input agreement premise fixes every input outside p. The two marginal sums range over the same full p-coordinate alphabet.",
+      "nonvacuity": "Assignments away from p admit an extension to a full outcome vector because the local alphabet at p is nonempty.",
+      "quantifiers": "Every p and every pair of input strings agreeing away from p is included, together with every fixed outcome assignment away from p.",
+      "scope_and_credit": "This uses the generalized no-signalling model of the authors. Quantum realizability and the witness theorem of §III.B have a separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1/3 satisfies the strict positivity in Equation (9). The family includes N equal to four with two outcomes per party.",
+      "clause": "maximum-attained",
+      "conclusion": "The existential conjunct formalizes attainment of the stated optimum. Feasibility at the proposed maximum is part of the conjecture.",
+      "definitions": "The success value is the real 1 divided by 3. An attaining box satisfies the same probability and Hardy constraints used in the upper-bound clause.",
+      "dependencies": "This clause depends on both frozen definitions. Its constant-outcome specialization is sufficient to imply the fixed upstream approximation claim.",
+      "hypotheses": "The witness must obey Equation (9), normalization and no-signalling. The context of §III.C asks to optimize this success probability under those constraints.",
+      "nonvacuity": "The existence clause forces the feasible set to contain the proposed value, so the maximum cannot follow vacuously from the upper-bound clause.",
+      "quantifiers": "For every allowed N, outcome-count tuple and fixed reference j, the first conjunct asks for one box, which may depend on that scenario.",
+      "scope_and_credit": "The 1/3 assertion is Conjecture 7. Observation 6 reports finite cases, while the pinned refutation rules out the four-party binary attainment case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. A box with q equal to 1/3 would satisfy this bound and the first conjunct would identify it as an attaining box.",
+      "clause": "maximum-upper-bound",
+      "conclusion": "The relation is q less than or equal to 1/3, giving an upper bound in conjunction with an independent attainment requirement.",
+      "definitions": "The same real success value is determined by the all-1 event of Equation (9), and 1/3 is compared to that value.",
+      "dependencies": "The inequalities use the usual order on reals. Both halves refer to the identical success event and admissibility predicates.",
+      "hypotheses": "Both frozen admissibility predicates must hold. The upper bound covers exactly the relaxed test in GNST at the fixed reference index.",
+      "nonvacuity": "The existential conjunct provides a feasible candidate whenever the conjecture holds and prevents its interpretation as a bound on an empty set.",
+      "quantifiers": "Within every allowed scenario the second conjunct universally quantifies over real q and all conditional probability tables P.",
+      "scope_and_credit": "This conjunct belongs to the original optimality assertion. The upstream four-party counterexample refutes the conjunction through its attainment component.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5287f584ab162033b642e9625a637a9880b8069341104bb8954892bd51db8388",
+  "repository": "lean4human/L4H-20261209-162256-585B-RelaxedHardyNoSignallingOptimum",
+  "reviewer_operation": "site-review-_NDacrpGsjW9HAchId57CiRkwHT6Sop055nUAoKcdA8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README names the local inputs and outcomes, the fixed reference party, all three conditions of Equation (9), and the probability assumptions of Equations (11) and (12). Each of these appears in the exact Target.lean fragments. The quantifiers in the scenario clause precede both maximum obligations, attainment and the universal bound, which together formalize Conjecture 7 in the multipartite context of §III.C. Section III.B supplies the dependent alphabets and explicitly holds j fixed.",
+  "source_digest": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51",
+  "target_id": "proposition"
+}
