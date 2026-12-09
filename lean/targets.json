@@ -24,6 +24,30 @@
           "value": "无信号模型下的最大成功概率为第 III.C 节提出的比较提供统一基准，可用它衡量放宽的多方 Hardy 检验与传统多方 Hardy 检验的差异。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bounds allow three parties and binary local alphabets. Each maximal label is distinct from the minimum, and pair constraints always have distinct indices.",
+        "correspondence": {
+          "conclusion": "The target requires an attaining admissible box at 1/3 and q at most 1/3 for every admissible box in each scenario.",
+          "correspondence": "The Boolean indicators pick exactly the altered input positions in Equation (9). Fin sums give the probabilities in Equations (11) and (12). The real conjunction captures the claimed maximum.",
+          "definitions": "Section III.B specifies two local inputs and per-party outcome counts. Lean indexes inputs by Boolean vectors and outcomes by dependent Fin vectors, reindexing outcome labels by subtracting one.",
+          "hypotheses": "Equation (9) gives strict positive success and the single- and two-input zeros with one reference party fixed. Equations (11) and (12) give normalization and every single-party marginal equality. P is nonnegative as a probability distribution.",
+          "reviewer": "site-review-_NDacrpGsjW9HAchId57CiRkwHT6Sop055nUAoKcdA8",
+          "scope": "The genuinely multipartite context motivates N at least three, with the qubit bipartite reduction discussed separately in §III.A. Local counts can vary by party as defined in §III.B. The quantum witness theorem and the dimension-dependence question have separate source coordinates.",
+          "source_statement": "ArXiv v1 §III.C, PDF p. 4, Conjecture 7 asks for an optimum of 1/3 for arbitrary dimension and party count in GNST. The optimization paragraph invokes Equations (9), (11) and (12)."
+        },
+        "dependencies": "The frozen Target imports Mathlib for finite sums, dependent finite products and real arithmetic. The fixed TrureTuring declaration is a separate citation for the proposed disproof.",
+        "domains": "Party indices are Fin N, input assignments are Fin N to Bool and outcomes at index k have type Fin (d k). Probabilities and q are real, with normalization at each of the finitely many settings.",
+        "evidence": {
+          "audit_sha256": "843ee647217092f627c31549036716cf11db59007282e4e334a5fdbb48b2bbfc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5287f584ab162033b642e9625a637a9880b8069341104bb8954892bd51db8388"
+        },
+        "nonvacuity": "The alphabets and reference index are nonempty. The all-minimum outcome event is unique, the required zeros have actual assignments, and the attainment conjunct explicitly requires an admissible box with the claimed value.",
+        "preparer": "site-publication-2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
+        "reviewer": "site-review-_NDacrpGsjW9HAchId57CiRkwHT6Sop055nUAoKcdA8",
+        "source_sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51",
+        "target_digest": "3fa85c337bc37f962c2c1cf82bb34268f6a7cec28a0b75c52d71caec453193a1"
+      },
       "source": {
         "authors": [
           "Some Sankar Bhattacharya",
@@ -37,7 +61,7 @@
         "revision": "2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
         "sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3fa85c337bc37f962c2c1cf82bb34268f6a7cec28a0b75c52d71caec453193a1"
     }
   }
