@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 3$. Party $i$ has two inputs $u_i,v_i$ and outcomes $1,\\ldots,d_i$, with $d_i\\ge 2$. Fix a reference party $j$. For an input string $s$ and an outcome string $x$, let $P(x\\mid s)$ be the conditional probability of $x$. Let $\\mathbf{1}$ denote the all-$1$ outcome string. Write $s^{(I)}$ for the input string with $v_i$ at each $i\\in I$ and $u_i$ elsewhere.",
+      "id": "scenario",
+      "lean_fragment": "∀ (N : ℕ) (d : Fin N → ℕ), 3 ≤ N → (∀ k, 2 ≤ d k) → ∀ j : Fin N,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The success probability is $q=P(\\mathbf{1}\\mid s^{(\\varnothing)})>0$.",
+      "id": "success",
+      "lean_fragment": "0 < q ∧\n  (∀ x : (k : Fin N) → Fin (d k), (∀ k, (x k : ℕ) = 0) →\n    P (fun _ => false) x = q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $r$, $P(x\\mid s^{(\\{r\\})})=0$ whenever $x_k=1$ for all $k\\ne r$ and $x_r\\ne d_r$.",
+      "id": "single-party-zero",
+      "lean_fragment": "(∀ (r : Fin N) (x : (k : Fin N) → Fin (d k)),\n    (∀ k, k ≠ r → (x k : ℕ) = 0) → (x r : ℕ) ≠ d r - 1 →\n    P (fun k => decide (k = r)) x = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\ne j$, $P(x\\mid s^{(\\{i,j\\})})=0$ when $x_i=d_i$, $x_j=d_j$ and $x_k=1$ for all $k\\notin\\{i,j\\}$.",
+      "id": "fixed-reference-pair-zero",
+      "lean_fragment": "∀ (i : Fin N), i ≠ j → ∀ x : (k : Fin N) → Fin (d k),\n    (x i : ℕ) = d i - 1 → (x j : ℕ) = d j - 1 →\n    (∀ k, k ≠ i → k ≠ j → (x k : ℕ) = 0) →\n    P (fun k => decide (k = i ∨ k = j)) x = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every input string, $P(x\\mid s)\\ge 0$ for all $x$ and $\\sum_x P(x\\mid s)=1$.",
+      "id": "probability-distribution",
+      "lean_fragment": "(∀ s x, 0 ≤ P s x) ∧ (∀ s, ∑ x, P s x = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each party $p$, if $s$ and $s'$ agree at all parties except possibly $p$, then for every outcome string $x$,\n$$\\sum_{a=1}^{d_p} P(x[p\\leftarrow a]\\mid s)=\\sum_{a=1}^{d_p} P(x[p\\leftarrow a]\\mid s').$$",
+      "id": "no-signalling",
+      "lean_fragment": "∀ (p : Fin N) (s s' : Fin N → Bool), (∀ k, k ≠ p → s k = s' k) →\n    ∀ x : (k : Fin N) → Fin (d k),\n      ∑ a, P s (Function.update x p a) = ∑ a, P s' (Function.update x p a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This requires a box attaining $\\frac{1}{3}$",
+      "id": "maximum-attained",
+      "lean_fragment": "(∃ P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ,\n      relaxedHardyNoSignallingBox N d P ∧ relaxedHardyTest N d j P (1 / 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the bound $q\\le\\frac{1}{3}$ for every admissible box.",
+      "id": "maximum-upper-bound",
+      "lean_fragment": "(∀ (P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ) (q : ℝ),\n      relaxedHardyNoSignallingBox N d P → relaxedHardyTest N d j P q → q ≤ 1 / 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the exact maximum asserted in Conjecture 7, including an attaining box and a bound for every admissible box, with the local outcome counts in Equation (9).",
+      "credit": "Bhattacharya, Roy, Mukherjee and Rahaman proposed Conjecture 7 in arXiv:1507.07327v1. Their Observation 6 reports finite computations. The fixed TrureTuring declaration supplies the four-party binary refutation.",
+      "motivation": "Section III.C compares the relaxed multipartite Hardy test with the conventional extension by maximizing the same type of success probability under generalized no-signalling constraints.",
+      "statement": "Let $N\\ge 3$. Party $i$ has two inputs $u_i,v_i$ and outcomes $1,\\ldots,d_i$, with $d_i\\ge 2$. Fix a reference party $j$. For an input string $s$ and an outcome string $x$, let $P(x\\mid s)$ be the conditional probability of $x$. Let $\\mathbf{1}$ denote the all-$1$ outcome string. Write $s^{(I)}$ for the input string with $v_i$ at each $i\\in I$ and $u_i$ elsewhere.\n\nEquation (9) imposes the relaxed Hardy conditions.\n\n1. The success probability is $q=P(\\mathbf{1}\\mid s^{(\\varnothing)})>0$.\n2. For each $r$, $P(x\\mid s^{(\\{r\\})})=0$ whenever $x_k=1$ for all $k\\ne r$ and $x_r\\ne d_r$.\n3. For each $i\\ne j$, $P(x\\mid s^{(\\{i,j\\})})=0$ when $x_i=d_i$, $x_j=d_j$ and $x_k=1$ for all $k\\notin\\{i,j\\}$.\n\nFor every $N$, choice of outcome counts $(d_i)_{i=1}^{N}$ and reference party $j$ as above, is the maximum of $q$ among no-signalling boxes satisfying these conditions exactly $\\frac{1}{3}$? This requires a box attaining $\\frac{1}{3}$ and the bound $q\\le\\frac{1}{3}$ for every admissible box.",
+      "title": "Bhattacharya–Roy–Mukherjee–Rahaman Conjecture 7 on the no-signalling optimum of the relaxed multipartite Hardy test"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留式 (9) 的逐方输出数及固定参考方，同时要求三分之一可达并且是所有可行盒的上界。",
+      "credit": "Bhattacharya、Roy、Mukherjee 和 Rahaman 在 arXiv:1507.07327v1 提出猜想 7，观察 6 报告有限计算。四方二输出的形式化否证归于固定提交上的 TrureTuring 声明。",
+      "motivation": "论文第 III.C 节在广义无信号约束下最大化成功概率，用以比较放宽的多方 Hardy 检验和传统的多方推广。",
+      "statement": "设 $N\\ge 3$。第 $i$ 方有两个输入 $u_i,v_i$，输出取值于 $1,\\ldots,d_i$，其中 $d_i\\ge 2$。固定参考方 $j$。对输入串 $s$ 和输出串 $x$，记 $P(x\\mid s)$ 为给定 $s$ 时得到 $x$ 的条件概率。记 $\\mathbf{1}$ 为全 $1$ 输出串。记 $s^{(I)}$ 为在所有 $i\\in I$ 处取 $v_i$、其余各处取 $u_i$ 的输入串。\n\n式 (9) 给出放宽的 Hardy 条件。\n\n1. 成功概率为 $q=P(\\mathbf{1}\\mid s^{(\\varnothing)})>0$。\n2. 对每个 $r$，若所有 $k\\ne r$ 都满足 $x_k=1$ 且 $x_r\\ne d_r$，则 $P(x\\mid s^{(\\{r\\})})=0$。\n3. 对每个 $i\\ne j$，若 $x_i=d_i$、$x_j=d_j$ 且所有 $k\\notin\\{i,j\\}$ 都满足 $x_k=1$，则 $P(x\\mid s^{(\\{i,j\\})})=0$。\n\n对于上述每个 $N$、每组输出数 $(d_i)_{i=1}^{N}$ 和每个参考方 $j$，满足这些条件的无信号盒的最大成功概率 $q$ 是否恰为 $\\frac{1}{3}$？需有一个盒达到 $\\frac{1}{3}$，且每个可行盒都满足 $q\\le\\frac{1}{3}$。",
+      "title": "放宽的多方 Hardy 检验的无信号最优成功率（Bhattacharya–Roy–Mukherjee–Rahaman 猜想 7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162256-585B-RelaxedHardyNoSignallingOptimum",
+  "review_scope": {
+    "boundary_cases": "The lower bounds allow three parties and binary local alphabets. Each maximal label is distinct from the minimum, and pair constraints always have distinct indices.",
+    "correspondence": {
+      "conclusion": "The target requires an attaining admissible box at 1/3 and q at most 1/3 for every admissible box in each scenario.",
+      "correspondence": "The Boolean indicators pick exactly the altered input positions in Equation (9). Fin sums give the probabilities in Equations (11) and (12). The real conjunction captures the claimed maximum.",
+      "definitions": "Section III.B specifies two local inputs and per-party outcome counts. Lean indexes inputs by Boolean vectors and outcomes by dependent Fin vectors, reindexing outcome labels by subtracting one.",
+      "hypotheses": "Equation (9) gives strict positive success and the single- and two-input zeros with one reference party fixed. Equations (11) and (12) give normalization and every single-party marginal equality. P is nonnegative as a probability distribution.",
+      "reviewer": "site-review-_NDacrpGsjW9HAchId57CiRkwHT6Sop055nUAoKcdA8",
+      "scope": "The genuinely multipartite context motivates N at least three, with the qubit bipartite reduction discussed separately in §III.A. Local counts can vary by party as defined in §III.B. The quantum witness theorem and the dimension-dependence question have separate source coordinates.",
+      "source_statement": "ArXiv v1 §III.C, PDF p. 4, Conjecture 7 asks for an optimum of 1/3 for arbitrary dimension and party count in GNST. The optimization paragraph invokes Equations (9), (11) and (12)."
+    },
+    "dependencies": "The frozen Target imports Mathlib for finite sums, dependent finite products and real arithmetic. The fixed TrureTuring declaration is a separate citation for the proposed disproof.",
+    "domains": "Party indices are Fin N, input assignments are Fin N to Bool and outcomes at index k have type Fin (d k). Probabilities and q are real, with normalization at each of the finitely many settings.",
+    "nonvacuity": "The alphabets and reference index are nonempty. The all-minimum outcome event is unique, the required zeros have actual assignments, and the attainment conjunct explicitly requires an admissible box with the claimed value.",
+    "preparer": "site-publication-2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
+    "reviewer": "site-review-_NDacrpGsjW9HAchId57CiRkwHT6Sop055nUAoKcdA8",
+    "source_sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51",
+    "target_digest": "3fa85c337bc37f962c2c1cf82bb34268f6a7cec28a0b75c52d71caec453193a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Some Sankar Bhattacharya",
+      "Arup Roy",
+      "Amit Mukherjee",
+      "Ramij Rahaman"
+    ],
+    "locator": "arXiv:1507.07327v1, §III.C, Conjecture 7 (PDF p. 4, right column). Relaxed Hardy conditions in §III.B, Eq. (9) (p. 3). Normalization and no-signalling in §III.C, Eqs. (11)–(12) (p. 4).",
+    "path": "README.md",
+    "prior_credit": "Observation 6 reports a value of 1/3 for three and four parties and common outcome counts from two to five. At the cited fixed revision, TrureTuring's RelaxedHardyNoSignallingOptimum.result refutes Conjecture 7 through the bound of 1/4 in the four-party, two-outcome case.",
+    "revision": "2ced638912d4fb68f6c0ec2c4051b1b9274c04b5",
+    "sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51"
+  },
+  "source_digest": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51",
+  "sources": {
+    "README.md": {
+      "sha256": "0cfb723522f51e5948d615720c90c51cd1438e873ddf625af2e71af34a463f51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Real.Basic\n\nopen scoped BigOperators\n\n/-- A normalized, nonnegative box whose other-party marginals are independent\nof each party's own input, as in equations (11) and (12). -/\ndef relaxedHardyNoSignallingBox (N : ℕ) (d : Fin N → ℕ)\n    (P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ) : Prop :=\n  (∀ s x, 0 ≤ P s x) ∧ (∀ s, ∑ x, P s x = 1) ∧\n  ∀ (p : Fin N) (s s' : Fin N → Bool), (∀ k, k ≠ p → s k = s' k) →\n    ∀ x : (k : Fin N) → Fin (d k),\n      ∑ a, P s (Function.update x p a) = ∑ a, P s' (Function.update x p a)\n\n/-- Equation (9) with the reference party j held fixed. The inputs false and\ntrue encode u and v. The outcomes 0 and d k - 1 encode 1 and d k. -/\ndef relaxedHardyTest (N : ℕ) (d : Fin N → ℕ) (j : Fin N)\n    (P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ) (q : ℝ) : Prop :=\n  0 < q ∧\n  (∀ x : (k : Fin N) → Fin (d k), (∀ k, (x k : ℕ) = 0) →\n    P (fun _ => false) x = q) ∧\n  (∀ (r : Fin N) (x : (k : Fin N) → Fin (d k)),\n    (∀ k, k ≠ r → (x k : ℕ) = 0) → (x r : ℕ) ≠ d r - 1 →\n    P (fun k => decide (k = r)) x = 0) ∧\n  ∀ (i : Fin N), i ≠ j → ∀ x : (k : Fin N) → Fin (d k),\n    (x i : ℕ) = d i - 1 → (x j : ℕ) = d j - 1 →\n    (∀ k, k ≠ i → k ≠ j → (x k : ℕ) = 0) →\n    P (fun k => decide (k = i ∨ k = j)) x = 0\n\n/-- Bhattacharya, Roy, Mukherjee and Rahaman, Conjecture 7. For each multipartite\nscenario, 1/3 is attained and bounds every feasible success probability. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (d : Fin N → ℕ), 3 ≤ N → (∀ k, 2 ≤ d k) → ∀ j : Fin N,\n    (∃ P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ,\n      relaxedHardyNoSignallingBox N d P ∧ relaxedHardyTest N d j P (1 / 3)) ∧\n    (∀ (P : (Fin N → Bool) → ((k : Fin N) → Fin (d k)) → ℝ) (q : ℝ),\n      relaxedHardyNoSignallingBox N d P → relaxedHardyTest N d j P q → q ≤ 1 / 3)\n",
+    "state": "preparing",
+    "target_digest": "3fa85c337bc37f962c2c1cf82bb34268f6a7cec28a0b75c52d71caec453193a1"
+  },
+  "target_id": "proposition"
+}
